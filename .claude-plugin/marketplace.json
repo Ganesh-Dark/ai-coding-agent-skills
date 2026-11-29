@@ -1,0 +1,31 @@
+{
+  "name": "ai-coding-agent-skills",
+  "id": "ai-coding-agent-skills",
+  "owner": {
+    "name": "Ganesh-Dark"
+  },
+  "metadata": {
+    "description": "Practical skills that fix common AI coding agent mistakes: token waste, ghost APIs, scope creep, dead code, silent errors, and fake tests.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "ai-coding-agent-skills",
+      "source": "./",
+      "description": "Seven focused coding-agent skills covering context hygiene, version grounding, safe git/error handling, dead-code reporting, real testing, and minimal senior engineering.",
+      "version": "1.0.0",
+      "author": {
+        "name": "Ganesh-Dark"
+      },
+      "keywords": [
+        "skills",
+        "coding-agents",
+        "best-practices",
+        "anti-hallucination",
+        "token-efficiency"
+      ],
+      "category": "workflow"
+    }
+  ]
+}
+

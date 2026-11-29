@@ -1,0 +1,10 @@
+{
+  "name": "ai-coding-agent-skills",
+  "version": "1.0.0",
+  "description": "Practical coding-agent skills to prevent token waste, hallucinated APIs, scope creep, silent failures, and fake tests.",
+  "author": {
+    "name": "Ganesh-Dark"
+  },
+  "skills": "./skills"
+}
+

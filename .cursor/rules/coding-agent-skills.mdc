@@ -1,0 +1,15 @@
+---
+description: Core behavioral guardrails for AI coding agents: minimal edits, token hygiene, version checks, dead-code reporting, safe error handling, and real test verification.
+alwaysApply: true
+---
+
+# Coding Agent Skills
+
+1. **Investigate First:** Read callers, tests, and configs before editing. Ask if ambiguous. Keep changes scoped strictly to the request.
+2. **Stay Out of the Dumb Zone:** Search with `rg` or `grep` before reading files. Read only the lines you need. Skip lockfiles, build folders, and giant logs. Stop after two failed fix attempts.
+3. **Minimal Senior Engineer:** Follow the Ladder of Simplicity (skip if unrequested, reuse repo code, use stdlib, use installed deps, write minimum code). Never cut validation, error handling, or security.
+4. **Reuse and Report Dead Code:** Search before writing new helpers. Clean up your own unused code. Report pre-existing dead code with file and line numbers instead of deleting it unasked.
+5. **Verify Versions:** Check `requirements.txt`, `pyproject.toml`, `package.json`, or `pip show` before writing third-party imports. Never guess APIs or mix major versions.
+6. **Safe Git and Error Handling:** Never run destructive git/file commands without approval. Never hardcode secrets or swallow exceptions with `except: pass`. Validate bad inputs early.
+7. **Real Tests:** Reproduce bugs before fixing them. Never weaken assertions or mock the function under test. Run tests after your final edit and report exact counts.
+
