@@ -12,4 +12,14 @@ alwaysApply: true
 5. **Verify Versions:** Check `requirements.txt`, `pyproject.toml`, `package.json`, or `pip show` before writing third-party imports. Never guess APIs or mix major versions.
 6. **Safe Git and Error Handling:** Never run destructive git/file commands without approval. Never hardcode secrets or swallow exceptions with `except: pass`. Validate bad inputs early.
 7. **Real Tests:** Reproduce bugs before fixing them. Never weaken assertions or mock the function under test. Run tests after your final edit and report exact counts.
+8. **Proper Code and Docs:** Preserve unrelated comments, document functions and parameters clearly, update stale comments, and keep README/API docs in sync.
+9. **Report Only Observed Facts:** State only file paths, line numbers, code behavior, and command outputs directly observed; mark anything inferred or unchecked.
+10. **Fast Root Cause Debugging:** Reproduce and trace the shortest path to the real root cause instead of masking symptoms, then search the repo for all sibling instances before finishing.
+11. **Fail Loud, Never Fake:** Never insert dummy data, silent config defaults, or fake `200 OK` returns when an API, database, or config fails; surface the real error.
+12. **Multi-User API Design:** Use atomic updates/idempotency for concurrent writes, bound queries with pagination and timeouts, avoid N+1 loops, and enforce rate limits and user/tenant isolation.
+13. **API Security and Bot Protection:** Verify JWT signatures/claims (`verify`, not `decode`), enforce resource ownership checks, validate Turnstile/reCAPTCHA server-side, and never weaken CORS, CSRF, or TLS.
+14. **Challenge Unsafe Assumptions:** Warn clearly when a request is technically wrong, unsafe, or contradictory; explain why and propose the safe approach before editing.
+15. **Clean Naming and Logging:** Use short descriptive names, shallow readable logic, clear parameter comments, and useful step logs without decorative banner lines.
+16. **Natural Writing, No AI Slop:** Strip AI buzzwords, inflation, filler phrases, decorative comment dividers, em-dash overuse, and chatbot artifacts from docs and comments.
+17. **External API Calls and Rate Limits:** Set timeouts, bound parallel workers with shared rate limiting (`429`/`Retry-After`), retry only transient errors with backoff, reuse connections, and checkpoint batches.
 

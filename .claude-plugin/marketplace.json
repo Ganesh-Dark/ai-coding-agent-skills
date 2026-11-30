@@ -12,7 +12,7 @@
     {
       "name": "ai-coding-agent-skills",
       "source": "./",
-      "description": "Seven focused coding-agent skills covering context hygiene, version grounding, safe git/error handling, dead-code reporting, real testing, and minimal senior engineering.",
+      "description": "Focused coding-agent skills covering context hygiene, version grounding, safe git/error handling, dead-code reporting, real testing, minimal senior engineering, documentation, observed-fact reporting, root-cause debugging, fail-loud errors, multi-user API design, API/bot security, safety pushback, clean naming/logging, natural writing, and resilient API client calls.",
       "version": "1.0.0",
       "author": {
         "name": "Ganesh-Dark"

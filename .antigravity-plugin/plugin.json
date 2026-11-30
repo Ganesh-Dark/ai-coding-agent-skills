@@ -1,0 +1,16 @@
+{
+  "name": "ai-coding-agent-skills",
+  "displayName": "AI Coding Agent Skills",
+  "version": "1.0.0",
+  "description": "Practical coding-agent skills to prevent token waste, hallucinated facts, silent fallbacks, unsafe multi-user APIs, and fake tests.",
+  "author": {
+    "name": "Ganesh-Dark"
+  },
+  "repository": "https://github.com/Ganesh-Dark/ai-coding-agent-skills",
+  "suggestedPrompts": [
+    "Investigate the root cause of this bug and check all related callers before fixing it",
+    "Review this API endpoint for multi-user concurrency, pagination, and fail-loud error handling",
+    "Update the project documentation and README to match the real code and CLI commands"
+  ]
+}
+
