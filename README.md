@@ -11,6 +11,7 @@ These skills are written independently around those developer pain points for Cl
 - `stay-out-of-the-dumb-zone`: Search with `rg` or `grep` before opening files, read only the lines you need, skip lockfiles and giant logs, and stop after two failed fix attempts.
 - `challenge-unsafe-assumptions`: Warn clearly and oppose flawed requests when an instruction is technically wrong, unsafe, or contradictory, explain why, and propose the safe path before editing.
 - `minimal-senior-engineer`: Combines Karpathy coding discipline with Ponytail minimalism so agents ask before guessing, take the simplest working path, keep diffs surgical, and never cut safety or tests.
+- `checkpoint-and-fresh-handoff`: Output a 3-line checkpoint before significant edits, follow a numbered todo checklist, and write a 3–4 line `PROGRESS.md` handoff for a fresh thread after 2 failures, 4+ edited files, or scope expansion.
 
 ### Code Cleanliness & Dependencies
 - `reuse-and-report-dead-code`: Search for existing helpers before writing new ones, avoid dumping everything into one giant file, and report any dead code you spot to the human with file and line numbers.
@@ -79,6 +80,17 @@ for d in ~/.agents/skills/*/; do
   [ -e ~/.claude/skills/"$name" ] || ln -s ~/.agents/skills/"$name" ~/.claude/skills/"$name"
 done
 ```
+
+## Why Skills Alone Are Not Enough
+
+`SKILL.md` files are soft guardrails, not hard enforcement. Above ~100k context, attention degrades and models can anchor on their own recent mistakes instead of earlier rules. To keep agents reliable:
+
+- **One task per thread:** Start a fresh conversation for each new task, or compact early around ~50–60% context instead of waiting until the window is full.
+- **Use checkpoints and `PROGRESS.md`:** On multi-step work, pause to verify each step and save a short 3–4 line `PROGRESS.md` before handing off to a new thread.
+- **Pair skills with deterministic tools:** Enforce hard rules with linters (`ruff`, `eslint`), type checkers (`mypy`, `tsc`), tests (`pytest`), `git diff`, and tool hooks (scripts never forget at 100k tokens).
+- **Never argue in a broken thread:** If the agent ignores rules or fails twice, stop immediately, undo bad edits with `git restore`, and restart cleanly in a new thread.
+- **Give small, concrete inputs:** Point to exact file paths, line ranges, and filtered error traces instead of pasting huge logs or whole files.
+- **Review `git diff` yourself:** Treat AI edits like a fast junior developer's PR and verify the code before committing.
 
 ## Credits
 

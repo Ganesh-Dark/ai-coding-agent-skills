@@ -19,4 +19,5 @@ Follow these rules across all coding, debugging, and refactoring tasks:
 15. **Keep naming and logging clean:** Use short descriptive names, shallow readable logic, clear parameter comments, and useful step logs without decorative banner lines.
 16. **Write naturally without AI slop:** Strip AI buzzwords, inflation, filler phrases, decorative comment dividers, em-dash overuse, and chatbot artifacts from docs and comments.
 17. **Call external APIs safely:** Set timeouts, bound parallel workers with shared rate limiting (`429`/`Retry-After`), retry only transient errors with backoff, reuse connections, and checkpoint large batches.
+18. **Checkpoint and hand off cleanly:** Before significant edits, output a 3-line check (`Read relevant code/files?`, `Clarified scope with user?`, `Change limited to ask only?`) and stop if any is `No`; use a todo checklist and write a 3–4 line `PROGRESS.md` for a fresh thread after 2 failures, 4+ files, or scope expansion.
 
